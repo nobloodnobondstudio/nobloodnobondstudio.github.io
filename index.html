@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NO BLOOD NO BOND STUDIO</title>
+<meta name="description" content="NO BLOOD NO BOND is an independent game studio. Its first game is Potion Sort, a sorting puzzle coming to Android.">
+<meta name="theme-color" content="#120b09">
+<link rel="icon" type="image/webp" href="img/icon.webp">
+<style>
+/* One wall, two layouts. Every box is given in page units (x, y, width, height); --u is one unit in real pixels.
+   Narrow: the wall is 412 units wide. Wide, from 720 px: 1440, with 180 more units of wall on each side. */
+@font-face { font-family: Cinzel; src: url(fonts/Cinzel.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url(fonts/BarlowSemiCondensed-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root { --u: min(100vw / 412, max(1px, 100vh / 760)); --gold: #f4d692; --night: #0a0606; background: var(--night); }
+* { box-sizing: border-box; margin: 0; }
+body { font: 600 16px/1.45 Cinzel, Georgia, serif; color: var(--gold); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+main { overflow: hidden; overflow: clip; }
+.wall { position: relative; left: 50%; width: calc(412 * var(--u)); height: calc(4102 * var(--u)); margin-left: calc(-206 * var(--u)); isolation: isolate; }
+.at { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+/* The wall comes in three slices that meet in a joint. */
+.stone { z-index: 1; }
+.s1 { --x: 0; --y: 0; --w: 412; --h: 1407; }
+.s2 { --x: 0; --y: 1407; --w: 412; --h: 1343; }
+.s3 { --x: 0; --y: 2750; --w: 412; --h: 1352; }
+
+/* The words that are cut into the stone are part of the picture; the same words stand here as text, under it. */
+.cut { z-index: 0; font-weight: 700; line-height: 1.7; white-space: nowrap; }
+h1.cut { --x: 20; --y: 428; --w: 372; --h: 222; font-size: calc(46 * var(--u)); }
+h1.cut small { font-size: .5em; }
+h2.cut { --x: 20; --y: 854; --w: 340; --h: 52; font-size: calc(31 * var(--u)); }
+
+/* The knot on its chain: it turns about the nail, 50% across and 3.76% down. */
+.knot { --x: 116.3; --y: 37.7; --w: 279.4; --h: 380.7; z-index: 3; }
+.knot > * { position: absolute; inset: 0; }
+.swing, .swing > img { transform-origin: 50% 3.76%; }
+.swing .drop { position: absolute; left: 34.75%; top: 53.23%; width: 30.5%; height: 31.75%; transform-origin: 50% -3.2%; }
+.knot .nail { left: 45.19%; top: .2%; width: 9.62%; height: 7.16%; }
+.shade { --x: 0; --y: 0; --w: 412; --h: 499.6; z-index: 2; transform-origin: 62.14% 10.41%; }
+
+.fire { z-index: 5; pointer-events: none; }
+.fire img { position: absolute; inset: 0; transform-origin: 50% 97%; }
+.fire .back { transform: scale(-.86, .8); opacity: .5; mix-blend-mode: screen; }
+.fire::before { content: ""; position: absolute; inset: -34% -170%; background: radial-gradient(closest-side, rgba(255, 158, 66, .34), rgba(255, 138, 48, .1) 55%, transparent); mix-blend-mode: screen; }
+.f1 { --x: 31.7; --y: 80.3; --w: 42.7; --h: 118; }
+.f2 { --x: 329.3; --y: 3652; --w: 44.3; --h: 118.3; }
+
+.glint { --x: 16; --y: 443; --w: 380; --h: 193; z-index: 3; opacity: 0; pointer-events: none; }
+.dusk { position: absolute; inset: 0; z-index: 4; background: var(--night); opacity: 0; pointer-events: none; }
+
+/* Words that lie on a stone. */
+.on { z-index: 3; display: flex; flex-direction: column; justify-content: center; text-wrap: balance; text-shadow: 0 -1px 1px rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 206, 140, .16); }
+.line { --x: 20; --y: 650; --w: 352; --h: 98; font-size: max(14.5px, 16 * var(--u)); }
+.line span { display: block; }
+.lead { --x: 22; --y: 1407; --w: 372; --h: 90; font-size: max(17px, 19.4 * var(--u)); font-weight: 700; line-height: 1.3; }
+.about, .race { --x: 249; --y: 1571; --w: 152; --h: 200; font-size: max(13.4px, 14.6 * var(--u)); line-height: 1.38; }
+.race { --x: 22; --y: 2898; --w: 148; --h: 146; }
+
+.pic { z-index: 2; }
+.pic::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(3, 1, 6, .55), inset 0 0 calc(2 * var(--u)) rgba(0, 0, 0, .8); }
+/* On the phone the two texts lie on two stones, on the desktop on one. */
+.words { display: contents; }
+
+/* The big opening: the night sea lies at the back (a still, and over it the film of the same sea), the cabin with its bottles in front, its panes cut out. */
+.sea, .sea img, .sea video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sea video { opacity: 0; transition: opacity .6s; }
+.sea video.on-air { opacity: 1; }
+.big > picture > img { position: relative; }
+/* What lives in the pictures: the light of the lanterns and the candles breathes, small lights drift between the bottles. With reduced motion they rest. */
+.big { overflow: hidden; }
+.lamp, .mote { position: absolute; z-index: 1; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); left: calc(var(--lx) * var(--u)); top: calc(var(--ly) * var(--u)); width: calc(var(--d) * var(--u)); height: calc(var(--d) * var(--u)); }
+.lamp { background: radial-gradient(closest-side, rgba(255, 188, 92, .52), rgba(255, 146, 56, .2) 40%, rgba(255, 120, 40, 0)); mix-blend-mode: screen; opacity: .3; }
+.l1 { --lx: 16; --ly: 146; --d: 150; }
+.l2 { --lx: 352; --ly: 146; --d: 150; }
+.l3 { --lx: 332; --ly: 194; --d: 76; }
+.mote { --d: calc(var(--w) * .022); left: var(--mx); top: var(--my); background: radial-gradient(closest-side, #fffbe6 0 16%, var(--glow, rgba(255, 222, 120, .5)) 34%, transparent); opacity: 0; }
+.lake { --glow: rgba(120, 250, 240, .5); }
+.obs { --glow: rgba(190, 210, 255, .5); }
+.big { --x: 22; --y: 926; --w: 368; --h: 470; }
+.aurora { --x: 22; --y: 1506; --w: 204; --h: 375; }
+.tree { --x: 22; --y: 1961; --w: 368; --h: 344; }
+.lake { --x: 22; --y: 2395; --w: 368; --h: 344; }
+.obs { --x: 22; --y: 3231; --w: 368; --h: 344; }
+.duel { --x: 186; --y: 2825; --w: 204; --h: 320; }
+
+/* Brass plates: the brass is in the wall, the words are text. */
+.plate { z-index: 3; display: flex; align-items: center; justify-content: center; text-align: center; white-space: nowrap; font-size: max(12px, 13.2 * var(--u)); font-weight: 700; line-height: 1.24; letter-spacing: .02em; color: #1c0f04; text-shadow: 0 1px 0 rgba(255, 232, 170, .5); }
+.pl1 { --x: 247; --y: 1784; --w: 154; --h: 33; }
+.pl2 { --x: 58; --y: 2330; --w: 296; --h: 40; font-size: max(13px, 15.6 * var(--u)); }
+.pl3 { --x: 22; --y: 3057; --w: 122; --h: 33; }
+
+/* A link is a whole stone. It warms under the hand. */
+.block { padding-left: calc(var(--in) * var(--u)); color: inherit; text-decoration: none; font-size: max(13px, 13.4 * var(--u)); line-height: 1.3; }
+.block b { font-size: max(16px, 18 * var(--u)); font-weight: 700; line-height: 1.35; white-space: nowrap; }
+/* Account names are spelled as they are typed. */
+.block .name { font: 500 max(15.5px, 19 * var(--u))/1.35 "Barlow Semi Condensed", Arial, sans-serif; letter-spacing: .012em; }
+a.block b { text-decoration: underline 1px rgba(244, 214, 146, .55); text-underline-offset: .28em; }
+a.block::before { content: ""; position: absolute; z-index: -1; inset: calc(3.4 * var(--u)); border-radius: calc(5 * var(--u)); background: linear-gradient(100deg, rgba(255, 160, 70, .18), rgba(255, 140, 54, .08)); mix-blend-mode: screen; opacity: 0; transition: opacity .22s; }
+a.block:hover::before, a.block:focus-visible::before { opacity: 1; }
+a.block:hover, a.block:focus-visible { color: #fff3d2; }
+a.block:hover b, a.block:focus-visible b { text-decoration-color: currentColor; }
+a.block:focus-visible { outline: 2px solid #ffe2a0; outline-offset: calc(-5 * var(--u)); border-radius: calc(7 * var(--u)); }
+.b1 { --x: 0; --y: 3652; --w: 316; --h: 84; --in: 20; }
+.b2 { --x: 0; --y: 3736; --w: 268; --h: 84; --in: 20; }
+.b3 { --x: 0; --y: 3820; --w: 312; --h: 84; --in: 20; }
+
+@media (min-width: 560px) and (max-width: 719px) {
+  .stone { -webkit-mask-image: linear-gradient(90deg, transparent, #000 4.5%, #000 95.5%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4.5%, #000 95.5%, transparent); }
+}
+@media (min-width: 720px) {
+  :root { --u: min(100vw / 1440, max(.53px, 100vh / 770)); }
+  .wall { width: calc(1440 * var(--u)); height: calc(3810 * var(--u)); margin-left: calc(-720 * var(--u)); }
+  .s1 { --x: -180; --y: 0; --w: 1800; --h: 1620; }
+  .s2 { --x: -180; --y: 1620; --w: 1800; --h: 1430; }
+  .s3 { --x: -180; --y: 3050; --w: 1800; --h: 760; }
+  h1.cut { --x: 780; --y: 204; --w: 580; --h: 358; font-size: calc(72 * var(--u)); }
+  h2.cut { --x: 96; --y: 807; --w: 560; --h: 84; font-size: calc(50 * var(--u)); }
+  .knot { --x: 136; --y: 26.5; --w: 535.9; --h: 730.3; }
+  .shade { --x: -152.5; --y: 0; --w: 1113.1; --h: 912.7; transform-origin: 50.00% 5.92%; }
+  .f1 { --x: 30; --y: 179.3; --w: 75.3; --h: 206.7; }
+  .f2 { --x: 1224.7; --y: 3118.3; --w: 78; --h: 206.7; }
+  .glint { --x: 776; --y: 229; --w: 588; --h: 308; }
+  .line { --x: 780; --y: 562; --w: 480; --h: 134; font-size: max(13.5px, 23 * var(--u)); }
+  .words { --x: 478; --y: 1890; --w: 536; --h: 402; z-index: 3; display: flex; flex-direction: column; justify-content: center; }
+  .words .on { position: static; width: auto; height: auto; }
+  .lead { font-size: max(17px, 39 * var(--u)); line-height: 1.26; padding-bottom: .06em; margin-bottom: .44em; }
+  .about, .race { font-size: max(13px, 6.5px + 11.2 * var(--u), 21.5 * var(--u)); line-height: 1.42; }
+  .race { margin-top: .5em; }
+  .big { --x: 96; --y: 926; --w: 1248; --h: 668; }
+  .aurora { --x: 96; --y: 1734; --w: 340; --h: 626; }
+  .tree { --x: 96; --y: 2478; --w: 590; --h: 552; }
+  .lake { --x: 754; --y: 2478; --w: 590; --h: 552; }
+  .obs { --x: 96; --y: 3158; --w: 590; --h: 552; }
+  .duel { --x: 1056; --y: 1908; --w: 288; --h: 452; }
+  .l1 { --lx: 45; --ly: 228; --d: 270; }
+  .l2 { --lx: 1203; --ly: 228; --d: 270; }
+  .l3 { --lx: 1064; --ly: 206; --d: 136; }
+  .plate { font-size: max(13px, 19.5 * var(--u)); letter-spacing: .01em; }
+  .pl1 { --x: 116; --y: 2393; --w: 300; --h: 50; }
+  .pl2 { --x: 455; --y: 3067; --w: 530; --h: 54; font-size: max(13px, 25 * var(--u)); }
+  .pl3 { --x: 1103; --y: 2393; --w: 194; --h: 50; }
+  .block { font-size: max(13px, 6.2px + 9.4 * var(--u), 14.5 * var(--u)); }
+  .block b { font-size: max(8px + 11.3 * var(--u), 21 * var(--u)); }
+  .block .name { font-size: max(11.2px + 6.2 * var(--u), 22 * var(--u)); }
+  .b1 { --x: 744; --y: 3226; --w: 560; --h: 98; --in: 48; }
+  .b2 { --x: 744; --y: 3324; --w: 464; --h: 98; --in: 48; }
+  .b3 { --x: 744; --y: 3422; --w: 554; --h: 98; --in: 48; }
+}
+@media (min-width: 720px) and (max-width: 999px) {
+  .about { line-height: 1.32; }
+  .lead { margin-bottom: .3em; }
+}
+@media (min-width: 720px) and (min-aspect-ratio: 23/10) {
+  .stone { -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+}
+
+/* Once, on arrival: the torches catch, the knot swings to rest, the light runs over the name. The numbers are the start screen's own. */
+.wait .dusk { opacity: .94; }
+.wait .fire { opacity: 0; }
+.wait .swing, .wait .shade { transform: rotate(9deg); }
+.go .dusk { animation: dawn .8s ease-out; }
+.go .fire { animation: catch .5s ease-out; transform-origin: 50% 100%; }
+.go .fire .front { animation: burn 1.7s .5s ease-in-out infinite alternate; }
+.go .fire .back { animation: burn-back 1.1s ease-in-out infinite alternate; }
+.go .fire::before { animation: breathe 2.3s ease-in-out infinite alternate; }
+.go .lamp { animation: lamp 4.3s ease-in-out infinite alternate; }
+.go .l2 { animation-duration: 3.7s; animation-delay: -1.9s; }
+.go .l3 { animation-duration: 2.3s; animation-delay: -.8s; }
+.go .mote { animation: mote 9.5s linear infinite; }
+.go .swing, .go .shade { animation: swing 1.3s linear; }
+.go .drop { animation: lag 1.4s linear; }
+.go .glint { opacity: 1; -webkit-mask: linear-gradient(105deg, transparent 43%, #000 50%, transparent 57%) 100% 0 / 320% 100% no-repeat; mask: linear-gradient(105deg, transparent 43%, #000 50%, transparent 57%) 100% 0 / 320% 100% no-repeat; animation: glint 1.05s 1.15s ease-in-out both; }
+@keyframes dawn { 0% { opacity: .94 } 16% { opacity: .5 } 26% { opacity: .66 } 52% { opacity: .16 } 64% { opacity: .24 } 100% { opacity: 0 } }
+@keyframes catch { 0% { opacity: 0; transform: scale(.5, .2) } 35% { opacity: 1; transform: scale(.8, .75) } 60% { transform: scale(1.06, 1.12) } 100% { opacity: 1; transform: none } }
+@keyframes burn { 0% { transform: none } 14% { transform: scale(.97, 1.04) skewX(1.3deg) } 31% { transform: scale(1.03, .96) skewX(-1.7deg) } 47% { transform: scale(.98, 1.05) skewX(.5deg) } 66% { transform: scale(1.02, .97) skewX(1.9deg) } 82% { transform: scale(.98, 1.03) skewX(-1.1deg) } 100% { transform: scale(1.01, .99) skewX(.7deg) } }
+@keyframes burn-back { 0% { transform: scale(-.86, .8) } 30% { transform: scale(-.8, .9) skewX(3deg) } 62% { transform: scale(-.9, .72) skewX(-3deg) } 100% { transform: scale(-.82, .86) skewX(1.5deg) } }
+@keyframes breathe { 0%, 100% { opacity: 1 } 35% { opacity: .82 } 70% { opacity: .94 } }
+@keyframes lamp { 0% { opacity: .16 } 14% { opacity: .5 } 26% { opacity: .3 } 43% { opacity: .72 } 58% { opacity: .38 } 77% { opacity: .85 } 100% { opacity: .46 } }
+@keyframes mote { 0% { opacity: 0; transform: translate(-50%, -50%) } 12% { opacity: .95 } 32% { opacity: .4; transform: translate(40%, -330%) } 55% { opacity: .95; transform: translate(-90%, -620%) } 80% { opacity: .45; transform: translate(10%, -930%) } 100% { opacity: 0; transform: translate(-60%, -1180%) } }
+@keyframes glint { from { -webkit-mask-position: 100% 0; mask-position: 100% 0 } to { -webkit-mask-position: 0 0; mask-position: 0 0 } }
+@keyframes swing{0%{transform:rotate(9deg)}3.85%{transform:rotate(7.93deg)}7.69%{transform:rotate(5.97deg)}11.54%{transform:rotate(3.48deg)}15.38%{transform:rotate(.84deg)}19.23%{transform:rotate(-1.56deg)}23.08%{transform:rotate(-3.45deg)}26.92%{transform:rotate(-4.63deg)}30.77%{transform:rotate(-5.03deg)}34.62%{transform:rotate(-4.72deg)}38.46%{transform:rotate(-3.85deg)}42.31%{transform:rotate(-2.61deg)}46.15%{transform:rotate(-1.26deg)}50%{transform:rotate(0deg)}53.85%{transform:rotate(1deg)}57.69%{transform:rotate(1.64deg)}61.54%{transform:rotate(1.9deg)}65.38%{transform:rotate(1.82deg)}69.23%{transform:rotate(1.49deg)}73.08%{transform:rotate(1.03deg)}76.92%{transform:rotate(.57deg)}80.77%{transform:rotate(.18deg)}84.62%{transform:rotate(-.07deg)}88.46%{transform:rotate(-.16deg)}92.31%{transform:rotate(-.14deg)}96.15%{transform:rotate(-.06deg)}100%{transform:rotate(0deg)}}
+@keyframes lag{0%{transform:rotate(0deg)}3.57%{transform:rotate(1.07deg)}7.14%,21.43%{transform:rotate(2deg)}25%{transform:rotate(1.5deg)}28.57%{transform:rotate(.58deg)}32.14%{transform:rotate(-.29deg)}35.71%{transform:rotate(-.99deg)}39.29%{transform:rotate(-1.44deg)}42.86%{transform:rotate(-1.62deg)}46.43%{transform:rotate(-1.53deg)}50%{transform:rotate(-1.24deg)}53.57%{transform:rotate(-.81deg)}57.14%{transform:rotate(-.36deg)}60.71%{transform:rotate(.06deg)}64.29%{transform:rotate(.37deg)}67.86%{transform:rotate(.54deg)}71.43%{transform:rotate(.56deg)}75%{transform:rotate(.47deg)}78.57%{transform:rotate(.31deg)}82.14%{transform:rotate(.14deg)}89.29%{transform:rotate(-.09deg)}100%{transform:rotate(0deg)}}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+</style>
+<script>
+// Hold the arrival until the first pictures are ready, at most 2.5 seconds; let the sea move while its opening is in sight.
+// Without this script, with reduced motion or on a slow or metered line, the page stands lit and still.
+(function (d) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var root = d.documentElement, line = navigator.connection || {}; root.className = "wait";
+  addEventListener("DOMContentLoaded", function () {
+    var ready = [].map.call(d.querySelectorAll("[data-first]"), function (i) { return i.decode().catch(function () {}); });
+    Promise.race([Promise.all(ready), new Promise(function (done) { setTimeout(done, 2500); })]).then(function () { root.className = "go"; });
+    var sea = d.querySelector("video"); if (line.saveData || /2g|3g/.test(line.effectiveType || "") || !window.IntersectionObserver) return;
+    sea.addEventListener("playing", function () { sea.className = "on-air"; });
+    new IntersectionObserver(function (seen) {
+      if (!seen[seen.length - 1].isIntersecting) return sea.pause();
+      if (!sea.src) sea.src = sea.getAttribute(matchMedia("(min-width: 720px)").matches ? "data-desk" : "data-phone");
+      sea.play().catch(function () {});
+    }).observe(sea);
+  });
+})(document);
+</script>
+</head>
+<body>
+<main><div class="wall">
+  <picture>
+    <source media="(min-width: 720px)" srcset="img/wall-desk-1.webp">
+    <img class="at stone s1" data-first src="img/wall-phone-1.webp" alt="">
+  </picture>
+
+  <picture><source media="(min-width: 720px)" srcset="img/wall-desk-2.webp"><img class="at stone s2" loading="lazy" src="img/wall-phone-2.webp" alt=""></picture>
+  <picture><source media="(min-width: 720px)" srcset="img/wall-desk-3.webp"><img class="at stone s3" loading="lazy" src="img/wall-phone-3.webp" alt=""></picture>
+
+  <h1 class="at cut">NO BLOOD<br>NO BOND<br><small>STUDIO</small></h1>
+  <picture><source media="(min-width: 720px)" srcset="img/shadow-desk.webp"><img class="at shade" src="img/shadow-phone.webp" alt=""></picture>
+  <div class="at knot">
+    <div class="swing">
+      <img data-first src="img/emblem.webp" alt="The studio's emblem: a ring of gold rope tied in a knot, hanging from an iron chain, with a red drop inside it">
+      <img class="drop" data-first src="img/drop.webp" alt="">
+    </div>
+    <img class="nail" data-first src="img/nail.webp" alt="">
+  </div>
+  <picture><source media="(min-width: 720px)" srcset="img/name-light-desk.webp"><img class="at glint" src="img/name-light-phone.webp" alt=""></picture>
+  <div class="at fire f1"><img class="front" src="img/flame-desk-1.webp" alt=""><img class="back" src="img/flame-desk-1.webp" alt=""></div>
+  <p class="at on line"><span>NO BLOOD NO BOND is an independent game studio. </span><span>Every detail made with care.</span></p>
+
+  <section aria-labelledby="game">
+    <h2 class="at cut" id="game">Our first game</h2>
+    <div class="at pic big">
+      <div class="sea">
+        <picture><source media="(min-width: 720px)" srcset="img/sea-desk.webp"><img loading="lazy" src="img/sea-phone.webp" alt=""></picture>
+        <video muted loop playsinline preload="none" aria-hidden="true" data-phone="img/sea-phone.mp4" data-desk="img/sea-desk.mp4"></video>
+      </div>
+      <picture><source media="(min-width: 720px)" srcset="img/cabin-desk.webp"><img loading="lazy" src="img/cabin-phone.webp" alt="Potion Sort: five full, corked bottles on a shelf in a ship's cabin, the moon over the sea behind them. The bottle in the middle wears a gold crown with rubies; the others wear a diver's helmet, a crest of phoenix feathers, a crown of violet crystals and a crown of candles."></picture>
+      <i class="lamp l1"></i><i class="lamp l2"></i><i class="lamp l3"></i>
+    </div>
+    <div class="words at">
+      <p class="at on lead">Potion Sort is a sorting puzzle, coming to Android.</p>
+      <p class="at on about">Each bottle holds four layers of colored liquid. Pour until every color stands in a bottle of its own.</p>
+      <p class="at on race">Race a rival: the first to close every bottle wins.</p>
+    </div>
+    <div class="at pic aurora"><img loading="lazy" src="img/game-aurora.webp" width="720" height="1325" alt="A level of Potion Sort in front of a tall window with northern lights"></div>
+    <p class="at plate pl1">Aurora window</p>
+    <div class="at pic tree"><img loading="lazy" src="img/hats-tree.webp" width="1104" height="1032" alt="Two bottles in a hollow tree at sunset. They wear a samurai's helmet with a gold crescent and a dark hat with a red band and a sprig of herbs."><i class="mote" style="--mx: 47%; --my: 84%; animation-delay: -1s"></i><i class="mote" style="--mx: 52%; --my: 66%; animation-delay: -5.2s"></i><i class="mote" style="--mx: 44.5%; --my: 60%; animation-delay: -8.1s"></i></div>
+    <p class="at plate pl2">First the cork, then the hat.</p>
+    <div class="at pic lake"><img loading="lazy" src="img/hats-lake.webp" width="1104" height="1032" alt="Two bottles at an underground lake. They wear a gold crown with rays and a wreath of leaves with antlers."><i class="mote" style="--mx: 50%; --my: 86%; animation-delay: -3s"></i><i class="mote" style="--mx: 46%; --my: 68%; animation-delay: -6.6s"></i><i class="mote" style="--mx: 54%; --my: 58%; animation-delay: -0.4s"></i></div>
+    <div class="at pic duel"><img loading="lazy" src="img/game-duel.webp" width="720" height="1130" alt="A duel in Potion Sort: two shelves of bottles in a hall of black marble"></div>
+    <p class="at plate pl3">The duel</p>
+    <div class="at pic obs"><img loading="lazy" src="img/hats-obs.webp" width="1104" height="1032" alt="Two bottles in an observatory under the moon. They wear a centurion's helmet and a tall hat with a clockwork gear."><i class="mote" style="--mx: 49%; --my: 85%; animation-delay: -2.2s"></i><i class="mote" style="--mx: 53%; --my: 70%; animation-delay: -7.4s"></i><i class="mote" style="--mx: 46.5%; --my: 62%; animation-delay: -4.6s"></i></div>
+  </section>
+
+  <footer>
+    <a class="at on block b1" href="https://www.tiktok.com/@nobloodnobondstudio">TikTok <b class="name">@nobloodnobondstudio</b></a>
+    <a class="at on block b2" href="https://nobloodnobondstudio.github.io/potion-sort-privacy/">Potion Sort <b>Privacy policy</b></a>
+    <a class="at on block b3" href="mailto:nobloodnobond.games@gmail.com">Contact <b class="name">nobloodnobond.games@gmail.com</b></a>
+    <div class="at fire f2"><img class="front" src="img/flame-desk-2.webp" alt=""><img class="back" src="img/flame-desk-2.webp" alt=""></div>
+  </footer>
+  <div class="dusk"></div>
+</div></main>
+</body>
+</html>
