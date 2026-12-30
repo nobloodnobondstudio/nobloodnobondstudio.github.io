@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potion Duel help</title>
+<meta name="description" content="Help with Potion Duel: a purchase that has not arrived, keeping your progress, sound and ads.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#120b09">
+<link rel="canonical" href="https://nobloodnobondstudio.github.io/help/">
+<link rel="icon" type="image/webp" href="../img/icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nobloodnobondstudio.github.io/help/">
+<meta property="og:site_name" content="NO BLOOD NO BOND STUDIO">
+<meta property="og:title" content="Potion Duel help">
+<meta property="og:description" content="Help with Potion Duel: a purchase that has not arrived, keeping your progress, sound and ads.">
+<meta property="og:image" content="https://nobloodnobondstudio.github.io/img/hats-lake.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1104">
+<meta property="og:image:height" content="1032">
+<meta property="og:image:alt" content="Two bottles of Potion Duel at an underground lake. One wears a gold crown, the other a wreath with antlers.">
+<style>
+/* The studio's wall, laid again for the help page. Every stone is a piece of the site's own wall pictures:
+   --x --y --w --h is its place there, in the wall's units (each picture is 1800 wide and --H high). */
+@font-face { font-family: Cinzel; src: url(../fonts/Cinzel.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url(../fonts/BarlowSemiCondensed-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+/* --page: how wide the wall is. --top: how wide the stones of the title are. */
+:root { --gold: #f4d692; --read: #f3e6cd; --night: #0a0606; --in: 20px; --page: 620px; --top: min(100vw, 620px); --dusk: linear-gradient(transparent, transparent); background: var(--night);
+  --rivet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3CradialGradient id='g' cx='.4' cy='.32' r='.68'%3E%3Cstop stop-color='%23fff3d0'/%3E%3Cstop offset='.36' stop-color='%23deac56'/%3E%3Cstop offset='1' stop-color='%23573912'/%3E%3C/radialGradient%3E%3Ccircle cx='6' cy='6' r='5.3' fill='url(%23g)' stroke='%23442b0c' stroke-width='.8'/%3E%3C/svg%3E"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { position: relative; font: 500 1.0625rem/1.45 "Barlow Semi Condensed", Arial, sans-serif; color: var(--read); text-wrap: balance; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+h1, h2, h3, .n, .studio, .press { font-family: Cinzel, Georgia, serif; font-weight: 700; }
+img { display: block; }
+a { color: inherit; }
+b { font-weight: inherit; color: var(--gold); }
+/* Where two sentences do not fit one line, the second starts a new one: each is a piece that does not break unless it must. */
+p span, .know span, .link span span { display: inline-block; }
+.what span { display: block; }
+ol, ul { list-style: none; }
+
+main { position: relative; max-width: var(--page); margin: 0 auto; background: #070403; overflow: hidden; overflow: clip; }
+.stone { position: relative; isolation: isolate; --H: 1430; --x: 640; --y: 270; --w: 572; --h: 402; --dim: .3; }
+.stone::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #2b1c14 url(../img/wall-desk-2.webp) no-repeat;
+  background-size: calc(1800 / var(--w) * 100%) calc(var(--H) / var(--h) * 100%);
+  background-position: calc(var(--x) / (1800 - var(--w)) * 100%) calc(var(--y) / (var(--H) - var(--h)) * 100%); }
+.stone::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(12, 6, 3, var(--dim)); }
+.top::before, .seal::before { background-image: url(../img/wall-desk-3.webp); }
+
+/* Cut letters: gold with a lit edge, like the letters in the site's stones. The torch hangs at their right. */
+h1 span, h2, .n { width: max-content; color: transparent; background: linear-gradient(172deg, #ffe6ac 12%, #f0ba58 40%, #d99a42 60%, #f5c878 76%, #dfa54c 94%); -webkit-background-clip: text; background-clip: text; filter: url(#cut) drop-shadow(0 -1px 0 rgba(0, 0, 0, .8)) drop-shadow(0 2px 2px rgba(0, 0, 0, .8)); }
+h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; background-image: linear-gradient(172deg, #fff0cb 12%, #f8d083 42%, #ebb75f 62%, #fbdc9f 78%, #f1c476 94%); filter: url(#fine) drop-shadow(0 -1px 0 rgba(0, 0, 0, .8)) drop-shadow(0 1px 1px rgba(0, 0, 0, .8)); }
+
+/* The top: a torch, and the rows of stones beside it. */
+.top { --H: 760; --x: 928; --y: 88; --w: 600; --h: 382; aspect-ratio: 600 / 382; display: grid; grid-template-rows: 88fr 294fr; align-items: center; padding-left: var(--in); }
+.top::after { background: linear-gradient(90deg, rgba(12, 6, 3, .5) 30%, transparent 78%); }
+.studio { display: flex; align-items: center; gap: 10px; min-height: 48px; width: max-content; font-size: clamp(13px, var(--top) * .0355, 20px); line-height: 1.3; letter-spacing: .05em; color: var(--gold); text-decoration: none; }
+.studio img { width: calc(var(--top) * .1); height: auto; border-radius: 50%; }
+.studio, h3, .sign { text-shadow: 0 -1px 1px rgba(0, 0, 0, .9), 0 1px 0 rgba(255, 206, 140, .16); }
+h1 { align-self: stretch; display: grid; grid-template-rows: repeat(3, 1fr); align-items: center; font-size: calc(var(--top) * .128); line-height: 1; letter-spacing: .05em; }
+h1 span { padding: .06em 0; }
+.fire { position: absolute; left: 80.4%; top: 3%; width: 11%; height: 46%; pointer-events: none; }
+.fire img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 97%; }
+.fire .back { transform: scale(-.86, .8); opacity: .5; mix-blend-mode: screen; }
+.fire::before { content: ""; position: absolute; inset: -34% -170%; background: radial-gradient(closest-side, rgba(255, 158, 66, .34), rgba(255, 138, 48, .1) 55%, transparent); mix-blend-mode: screen; }
+
+/* The headings, the numbered rows, the buttons. */
+.lintel { --y: 183; --h: 87; --w: 461; padding: 15px var(--in) 14px; }
+.step { padding: 16px var(--in) 20px; display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 10px; }
+.step > * { grid-column: 1 / -1; }
+.step h3 { grid-column: 2; font-size: 1.3125rem; line-height: 1.22; color: var(--gold); }
+.step .n { grid-column: 1; grid-row: 1; font-size: 2.75rem; font-weight: 800; line-height: 1; }
+.press { display: flex; align-items: center; justify-content: center; gap: 11px; min-height: 58px; margin: 2px 0; padding: 6px 26px; font-size: clamp(1rem, .5rem + 2.5vw, 1.0625rem); font-weight: 800; line-height: 1.3; letter-spacing: .03em; text-align: center; text-decoration: none; color: #1c0f04; text-shadow: 0 1px 0 rgba(255, 232, 170, .5); border-radius: 2px;
+  background: var(--rivet) 11px 50% / 11px no-repeat, var(--rivet) calc(100% - 11px) 50% / 11px no-repeat, linear-gradient(90deg, rgba(150, 100, 35, .42), transparent 26% 74%, rgba(150, 100, 35, .42)), linear-gradient(180deg, #f8cd84, #f2c06f 45%, #e4ae5c);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, .8), inset 0 -2px 1px rgba(110, 70, 20, .65), 0 3px 7px rgba(0, 0, 0, .7), 0 1px 1px rgba(0, 0, 0, .8); }
+.press::after { content: ""; flex: none; width: 9px; height: 9px; border: solid #1c0f04; border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+.press:hover { filter: brightness(1.07); }
+.press:active { transform: translateY(1px); filter: brightness(.96); }
+a:focus-visible { outline: 3px solid #ffe9b8; outline-offset: 3px; }
+/* What the next page may say: a shallow niche. */
+.if { padding: 10px 14px 11px; border-radius: 3px; background: rgba(5, 2, 1, .42); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 206, 140, .13); }
+
+/* Good to know, and the links: a link is a whole stone. It warms under the hand. */
+.know { padding: 20px var(--in) 22px; }
+.know li { padding-left: 24px; background: var(--rivet) 0 .42em / 11px no-repeat; }
+.know li + li { margin-top: 12px; }
+.link { display: flex; flex-direction: column; justify-content: center; min-height: 76px; padding: 12px var(--in); text-decoration: none; --y: 183; --h: 87; --w: 461; }
+.link b { font-size: 1.1875rem; text-decoration: underline 1px rgba(244, 214, 146, .55); text-underline-offset: .28em; }
+.sign { font: 600 1rem/1.4 Cinzel, Georgia, serif; color: var(--gold); }
+.sign b { font-weight: 700; }
+.sign .name { font: 500 1.0625rem/1.4 "Barlow Semi Condensed", Arial, sans-serif; }
+.link:hover { --dim: .1; }
+.link:hover b { text-decoration-color: currentColor; }
+.link:focus-visible { outline-offset: -5px; }
+.seal { --H: 760; --x: 928; --y: 470; --w: 600; --h: 135; --dim: .1; min-height: auto; aspect-ratio: 600 / 135; padding: 6px 0 6px 38.5%; }
+.seal:hover { --dim: 0; }
+
+/* The wall goes on at the sides, into the dark. */
+@media (min-width: 640px) {
+  body::before, body::after { content: ""; position: absolute; top: 0; bottom: 0; width: min(258px, 50% - var(--page) / 2); background: var(--dusk), linear-gradient(270deg, rgba(10, 6, 6, .15), rgba(10, 6, 6, .5) 45%, var(--night)) right / 258px 100% no-repeat, url(../img/wall-desk-2.webp) right -1542px top -40px / 1800px 1430px; }
+  body::before { right: calc(50% + var(--page) / 2); }
+  body::after { left: calc(50% + var(--page) / 2); background: var(--dusk), linear-gradient(90deg, rgba(10, 6, 6, .15), rgba(10, 6, 6, .5) 45%, var(--night)) left / 258px 100% no-repeat, url(../img/wall-desk-2.webp) -1544px -40px / 1800px 1430px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fire .front { animation: burn 1.7s ease-in-out infinite alternate; }
+  .fire .back { animation: burn-back 1.1s ease-in-out infinite alternate; }
+}
+@keyframes burn { 0% { transform: none } 14% { transform: scale(.97, 1.04) skewX(1.3deg) } 31% { transform: scale(1.03, .96) skewX(-1.7deg) } 47% { transform: scale(.98, 1.05) skewX(.5deg) } 66% { transform: scale(1.02, .97) skewX(1.9deg) } 82% { transform: scale(.98, 1.03) skewX(-1.1deg) } 100% { transform: scale(1.01, .99) skewX(.7deg) } }
+@keyframes burn-back { 0% { transform: scale(-.86, .8) } 30% { transform: scale(-.8, .9) skewX(3deg) } 62% { transform: scale(-.9, .72) skewX(-3deg) } 100% { transform: scale(-.82, .86) skewX(1.5deg) } }
+
+/* Help only. A heading may take two rows. A row is one long stone, four kinds in turn; a block of text is a large one. */
+html { scroll-behavior: smooth; }
+h2 { width: fit-content; }
+h2, h3 { scroll-margin-top: 16px; }
+.lead { font-size: clamp(1.1875rem, var(--top) * .046, 1.5rem); line-height: 1.35; color: var(--gold); }
+.quick { padding: 18px var(--in) 14px; }
+.quick ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 18px; margin-top: 8px; }
+.quick a { display: flex; align-items: center; min-height: 48px; text-decoration: underline 1px rgba(244, 214, 146, .55); text-underline-offset: .28em; }
+.quick a:hover { color: var(--gold); }
+.say { padding: 14px var(--in) 15px; --y: 183; --h: 87; --w: 461; }
+.row { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 13px var(--in) 14px; --y: 183; --h: 87; --w: 461; }
+.row .n { font-size: 2.125rem; font-weight: 800; line-height: 1; }
+.row:nth-child(4n + 2) { --x: 975; --y: 98; --w: 337; --h: 84; }
+.row:nth-child(4n + 3) { --x: 1075; --y: 0; --w: 410; --h: 93; }
+.row:nth-child(4n) { --x: 638; --y: 98; --w: 332; --h: 84; }
+.block { padding: 18px var(--in) 20px; display: grid; gap: 10px; }
+.block h3 { font-size: 1.3125rem; line-height: 1.22; color: var(--gold); }
+.block li { padding-left: 24px; background: var(--rivet) 0 .42em / 11px no-repeat; }
+.block li + li { margin-top: 9px; }
+.block .press { margin-top: 4px; }
+blockquote { padding: 10px 14px 11px; border-radius: 3px; background: rgba(5, 2, 1, .42); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 206, 140, .13); }
+@media (max-width: 380px) { .press { letter-spacing: 0; gap: 7px; font-size: .9375rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <filter id="cut" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="2.2" diffuseConstant="1.25" lighting-color="#fff" result="d"><feDistantLight azimuth="305" elevation="58"/></feDiffuseLighting>
+    <feComposite in="d" in2="SourceGraphic" operator="arithmetic" k1="1.05" result="m"/>
+    <feSpecularLighting in="h" surfaceScale="3.4" specularConstant=".55" specularExponent="28" lighting-color="#ffeec0" result="s"><feDistantLight azimuth="305" elevation="38"/></feSpecularLighting>
+    <feComposite in="m" in2="s" operator="arithmetic" k2="1" k3=".9" result="q"/>
+    <feComposite in="q" in2="SourceAlpha" operator="in"/>
+  </filter>
+  <filter id="fine" x="-5%" y="-10%" width="110%" height="120%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation=".5" result="h"/>
+    <feSpecularLighting in="h" surfaceScale="1.6" specularConstant=".6" specularExponent="20" lighting-color="#ffeec0" result="s"><feDistantLight azimuth="305" elevation="38"/></feSpecularLighting>
+    <feComposite in="SourceGraphic" in2="s" operator="arithmetic" k2="1" k3=".8" result="q"/>
+    <feComposite in="q" in2="SourceAlpha" operator="in"/>
+  </filter>
+</svg>
+<main>
+  <header class="stone top">
+    <a class="studio" href="../"><img src="../img/icon.webp" width="180" height="180" alt=""><span>NO BLOOD<br>NO BOND STUDIO</span></a>
+    <h1><span>POTION </span><span>DUEL </span><span>HELP</span></h1>
+    <div class="fire" aria-hidden="true"><img class="front" src="../img/flame-desk-2.webp" alt=""><img class="back" src="../img/flame-desk-2.webp" alt=""></div>
+  </header>
+
+  <nav class="stone quick" aria-label="On this page">
+    <p class="lead"><span>A purchase, your progress, sound, ads.</span> <span>If the answer is not here, write to us.</span></p>
+    <ul role="list">
+      <li><a href="#purchase">A purchase has not arrived</a></li>
+      <li><a href="#refunds">Refunds</a></li>
+      <li><a href="#progress">Keep your progress</a></li>
+      <li><a href="#sound">Sound</a></li>
+      <li><a href="#ads">Ads</a></li>
+      <li><a href="#write">Write to us</a></li>
+    </ul>
+  </nav>
+
+  <section aria-labelledby="purchase">
+    <div class="stone lintel"><h2 id="purchase">A purchase has not arrived</h2></div>
+    <p class="stone say"><b>Do not buy it again.</b> Try these first:</p>
+    <ol role="list">
+      <li class="stone row"><span class="n" aria-hidden="true">1</span><p>Check that the phone is online.</p></li>
+      <li class="stone row"><span class="n" aria-hidden="true">2</span><p>If the game says <b>“Payment pending”</b>, the payment has not cleared yet. The purchase comes when it does.</p></li>
+      <li class="stone row"><span class="n" aria-hidden="true">3</span><p>Close the game fully and open it again. It asks Google Play for anything you paid for and did not get.</p></li>
+      <li class="stone row"><span class="n" aria-hidden="true">4</span><p>Check that Google Play uses the account you paid with.</p></li>
+      <li class="stone row"><span class="n" aria-hidden="true">5</span><p>If the game says <b>“Not saved. It comes at the next start.”</b>, free some space on the phone, then open the game again.</p></li>
+      <li class="stone row"><span class="n" aria-hidden="true">6</span><p>If you paid for a full set and have not chosen your three things yet, open the shop, go to <b>COINS</b> and press <b>Pick</b> on the Full set. You choose the three things there.</p></li>
+    </ol>
+    <div class="stone block">
+      <h3>Still missing? Write to us with:</h3>
+      <ul role="list">
+        <li>what you bought, and on which day;</li>
+        <li>the order number from Google’s receipt;</li>
+        <li>the version of the game. It stands at the bottom of Settings.</li>
+      </ul>
+      <p class="if"><b>Never send a password, a card number or a code from your bank.</b> We do not need them and will not ask for them.</p>
+      <a class="press" href="mailto:nobloodnobond.games@gmail.com?subject=Potion%20Duel%20help">WRITE TO US</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="refunds">
+    <div class="stone lintel"><h2 id="refunds">Refunds</h2></div>
+    <div class="stone block">
+      <p>Google Play takes the payment, and you can ask Google for a refund. Google writes:</p>
+      <blockquote>“Google may give refunds for some Google Play purchases, depending on our refund policies. You can also contact the developer directly.”</blockquote>
+      <a class="press" href="https://support.google.com/googleplay/answer/15574897">GOOGLE’S REFUND PAGE</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="progress">
+    <div class="stone lintel"><h2 id="progress">Keep your progress</h2></div>
+    <div class="stone block">
+      <p><span>Your progress is on your phone.</span> <span>There are two ways to keep a copy.</span></p>
+      <p class="if"><b>Coins you bought are part of it.</b> If the game is removed and there is no copy, Google Play does not give them back.</p>
+    </div>
+    <div class="stone block">
+      <h3>Google Play Games</h3>
+      <p>Open Settings, the gear on the first screen. Press <b>PLAY GAMES: CONNECT</b>. When the row is green, the game keeps a copy in your Google account by itself. On a new phone, connect with the same account and your progress comes back.</p>
+    </div>
+    <div class="stone block">
+      <h3>A save code</h3>
+      <p>In Settings, <b>EXPORT SAVE</b> gives you a code. Keep it somewhere outside the phone. On the other phone, press <b>IMPORT SAVE</b> and paste it.</p>
+      <ul role="list">
+        <li>The code holds the moment you made it. Make a new one when you have played on.</li>
+        <li>It replaces the progress on the phone you paste it into.</li>
+        <li>Anyone who has your code can use it. Keep it to yourself.</li>
+      </ul>
+    </div>
+    <div class="stone block">
+      <h3>What a code does not carry</h3>
+      <ul role="list">
+        <li>Remove ads and the starter pack’s hat. Google Play gives them back to the account that bought them.</li>
+        <li>The things of a full set you paid for. They come back only through Google Play Games.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sound">
+    <div class="stone lintel"><h2 id="sound">Sound</h2></div>
+    <p class="stone say"><b>MUSIC</b> and <b>SOUND</b> are two switches at the top of Settings. The same two are on the screen of every level.</p>
+  </section>
+
+  <section aria-labelledby="ads">
+    <div class="stone lintel"><h2 id="ads">Ads</h2></div>
+    <div class="stone block">
+      <p>An ad may play after a level you win. Other ads play only when you press a button that offers one. Watch it to the end and you get what the button says.</p>
+      <p><b>“No ad right now.”</b> means that no video is ready. Try again a little later, with the phone online.</p>
+      <p>Remove ads takes away only the ads between levels. The videos you choose stay.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="write">
+    <div class="stone lintel"><h2 id="write">Write to us</h2></div>
+    <a class="stone link" href="mailto:nobloodnobond.games@gmail.com?subject=Potion%20Duel%20help"><span>Something broken, or an idea?</span> <b>nobloodnobond.games<wbr>@gmail.com</b></a>
+    <a class="stone link sign" href="https://nobloodnobondstudio.github.io/potion-sort-privacy/">Potion Duel: <b>privacy policy</b></a>
+  </section>
+  <a class="stone link sign seal" href="../">The studio <b class="name">nobloodnobondstudio<wbr>.github.io</b></a>
+</main>
+</body>
+</html>
